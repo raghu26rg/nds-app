@@ -1,0 +1,77 @@
+
+---
+
+### **BRAND_GUIDELINES.md**
+
+```markdown
+# Neha Motor Driving School – Brand Guidelines
+
+## Brand summary
+- **Personality:** Trustworthy, approachable, professional, calm  
+- **Never feel like:** Flashy, cluttered, cheap  
+- **Positioning:** A modern, reliable driving school platform that keeps students and admins informed and empowered  
+
+## Color system
+- Backgrounds: base #1A1A1A, surface #2A2A2A, elevated #333333  
+- Text: primary #FFFFFF, secondary #CCCCCC, muted #888888  
+- Borders: #444444  
+- Accent color: #FF6B6B  
+- Semantic: success #4CAF50, warning #FFC107, error #F44336, info #2196F3  
+
+## Typography
+- Primary font: 'Roboto', sans-serif  
+- Numeric font: 'Roboto Mono', monospace  
+- Type scale: H1 32px, 700; H2 28px, 600; H3 24px, 500; Body 16px, 400; Small 12px, 400  
+
+## Spacing + layout
+- Spacing scale: 4px base (4, 8, 16, 24, 32…)  
+- Card padding 16px, radius 8px, subtle shadow  
+
+## Components
+- Buttons: primary (accent), secondary (surface), ghost (transparent), destructive (error)  
+- Inputs: text, number, date, select; error border #F44336  
+- Cards: surface bg, subtle shadow  
+- Lists: hover #3A3A3A  
+- Modal/drawer: elevated bg, focus trap  
+- Toast/snackbar: accent bg for info, red for error  
+
+## Iconography + imagery
+- Line icons, 2px stroke, rounded corners  
+- Minimal illustrations for teaching/training context  
+
+## Motion
+- Timing: 120–200ms, ease-in-out  
+- Respect reduced motion preferences  
+
+## Accessibility
+- Focus-visible for all interactive elements  
+- Contrast ratios > 4.5:1  
+- Minimum hit targets 40x40px  
+- Full keyboard navigation  
+
+## Design tokens
+
+```css
+:root {
+  --bg-base: #1A1A1A;
+  --bg-surface: #2A2A2A;
+  --bg-elevated: #333333;
+  --text-primary: #FFFFFF;
+  --text-secondary: #CCCCCC;
+  --text-muted: #888888;
+  --border: #444444;
+  --accent: #FF6B6B;
+  --success: #4CAF50;
+  --warning: #FFC107;
+  --error: #F44336;
+  --info: #2196F3;
+  --radius-card: 8px;
+  --padding-card: 16px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --font-primary: 'Roboto', sans-serif;
+  --font-numeric: 'Roboto Mono', monospace;
+}

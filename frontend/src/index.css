@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-surface: rgba(255, 255, 255, 0.6);
+    --bg-elevated: rgba(255, 255, 255, 0.9);
+    --text-primary: #1f2937;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+    --border: rgba(0, 0, 0, 0.1);
+    --body-grad: radial-gradient(circle at top, #fdfbfb 0%, #ebedee 100%);
+    --card-bg: rgba(255, 255, 255, 0.65);
+    --card-border: rgba(0, 0, 0, 0.1);
+    --input-bg: rgba(255, 255, 255, 0.5);
+  }
+
+  .dark {
+    --bg-surface: rgba(30, 30, 30, 0.5);
+    --bg-elevated: rgba(50, 50, 50, 0.65);
+    --text-primary: #FFFFFF;
+    --text-secondary: #CCCCCC;
+    --text-muted: #888888;
+    --border: rgba(255, 255, 255, 0.1);
+    --body-grad: radial-gradient(circle at top, #232323 0%, #111111 60%, #0a0a0a 100%);
+    --card-bg: rgba(42, 42, 42, 0.45);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --input-bg: rgba(20, 20, 20, 0.5);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--body-grad);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  /* Custom Sleek Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent, #FF6B6B);
+  }
+}
+
+/* Force Tailwind theme classes to strictly follow our CSS variables */
+/* Defined globally to prevent Vite/PostCSS pruning or caching issues */
+.text-text-primary { color: var(--text-primary) !important; }
+.text-text-secondary { color: var(--text-secondary) !important; }
+.text-text-muted { color: var(--text-muted) !important; }
+.bg-bg-surface { background-color: var(--bg-surface) !important; }
+.bg-bg-elevated { background-color: var(--bg-elevated) !important; }
+.border-border { border-color: var(--border) !important; }
+
+@layer components {
+  /* Global Context Glass Blur map for Tailwind bg classes */
+  .bg-bg-surface, .bg-bg-elevated {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* Premium Glassmorphism Card */
+  .card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover {
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+    border-color: var(--border);
+  }
+
+  /* Dynamic Gradient Primary Button */
+  .btn-primary {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF4757 100%);
+    color: white;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px 0 rgba(255, 107, 107, 0.39);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+    filter: brightness(1.1);
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #444;
+    box-shadow: none;
+    transform: none;
+  }
+
+  /* Soft Secondary Button */
+  .btn-secondary {
+    background: var(--bg-surface);
+    backdrop-filter: blur(8px);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--bg-elevated);
+    border-color: var(--border);
+    transform: translateY(-1px);
+  }
+  .btn-secondary:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  /* Translucent Glow Inputs */
+  .input-field {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    transition: all 0.25s ease-in-out;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+  }
+  .input-field:focus {
+    border-color: #FF6B6B;
+    background: rgba(30, 30, 30, 0.7);
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2), inset 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .input-field::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+
+  *:focus-visible {
+    outline: none;
+  }
+  
+  /* Focus Utilities */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-accent focus:ring-opacity-50 transition-shadow;
+  }
+
+  /* Keep attendance scroll custom class mapped */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
